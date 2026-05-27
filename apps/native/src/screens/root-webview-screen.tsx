@@ -13,9 +13,10 @@ export function RootWebViewScreen() {
   const route = useRoute();
   const webViewRef = useRef<WebView>(null);
   const bridgeServer = useMemo(() => createNativeBridgeServer(navigation), [navigation]);
-  const path = "params" in route && route.params && typeof route.params === "object" && "path" in route.params
-    ? `/${String(route.params.path)}`
-    : "/home";
+  const path =
+    "params" in route && route.params && typeof route.params === "object" && "path" in route.params
+      ? `/${String(route.params.path)}`
+      : "/home";
 
   async function handleMessage(event: WebViewMessageEvent) {
     const rawMessage = event.nativeEvent.data;

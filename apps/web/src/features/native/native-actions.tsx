@@ -27,7 +27,9 @@ export function NativeActions() {
   async function runBleScan() {
     try {
       const scan = await bridge.call("ble.scan", { timeoutMs: 1500 });
-      setResult(`BLE devices: ${scan.devices.map((device) => device.name ?? device.id).join(", ") || "none"}`);
+      setResult(
+        `BLE devices: ${scan.devices.map((device) => device.name ?? device.id).join(", ") || "none"}`,
+      );
     } catch (error) {
       reportError(error);
       setResult(error instanceof Error ? error.message : "Unknown bridge error");
@@ -46,4 +48,3 @@ export function NativeActions() {
     </div>
   );
 }
-

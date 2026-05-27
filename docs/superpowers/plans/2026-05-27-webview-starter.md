@@ -13,6 +13,7 @@
 ### Task 1: Workspace Scaffold
 
 **Files:**
+
 - Create: `package.json`
 - Create: `pnpm-workspace.yaml`
 - Create: `turbo.json`
@@ -27,6 +28,7 @@
 ### Task 2: Bridge Contract
 
 **Files:**
+
 - Create: `packages/bridge-contract/package.json`
 - Create: `packages/bridge-contract/tsconfig.json`
 - Create: `packages/bridge-contract/src/index.ts`
@@ -44,6 +46,7 @@
 ### Task 3: Bridge Web Runtime
 
 **Files:**
+
 - Create: `packages/bridge-web/package.json`
 - Create: `packages/bridge-web/tsconfig.json`
 - Create: `packages/bridge-web/src/index.ts`
@@ -58,6 +61,7 @@
 ### Task 4: Bridge Native Runtime
 
 **Files:**
+
 - Create: `packages/bridge-native/package.json`
 - Create: `packages/bridge-native/tsconfig.json`
 - Create: `packages/bridge-native/src/index.ts`
@@ -70,6 +74,7 @@
 ### Task 5: Navigation Packages
 
 **Files:**
+
 - Create: `packages/navigation-contract/package.json`
 - Create: `packages/navigation-contract/tsconfig.json`
 - Create: `packages/navigation-contract/src/index.ts`
@@ -91,6 +96,7 @@
 ### Task 6: Shared UI
 
 **Files:**
+
 - Create: `packages/ui/package.json`
 - Create: `packages/ui/tsconfig.json`
 - Create: `packages/ui/src/index.ts`
@@ -105,6 +111,7 @@
 ### Task 7: Next.js Web App
 
 **Files:**
+
 - Create: `apps/web/package.json`
 - Create: `apps/web/next.config.mjs`
 - Create: `apps/web/tsconfig.json`
@@ -132,6 +139,7 @@
 ### Task 8: Expo Native App
 
 **Files:**
+
 - Create: `apps/native/package.json`
 - Create: `apps/native/app.json`
 - Create: `apps/native/tsconfig.json`
@@ -150,6 +158,7 @@
 ### Task 9: Verify
 
 **Files:**
+
 - Modify any files needed to satisfy tests, typecheck, and build.
 
 - [ ] Run package tests.

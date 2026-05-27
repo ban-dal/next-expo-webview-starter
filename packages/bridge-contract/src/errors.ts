@@ -63,4 +63,3 @@ export function normalizeBridgeError(error: unknown, fallback: BridgeErrorShape)
 
   return fallback;
 }
-

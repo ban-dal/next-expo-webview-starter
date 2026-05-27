@@ -5,7 +5,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   tone?: "primary" | "secondary" | "danger";
 }
 
-export function Button({ children, className = "", icon, tone = "primary", type = "button", ...props }: ButtonProps) {
+export function Button({
+  children,
+  className = "",
+  icon,
+  tone = "primary",
+  type = "button",
+  ...props
+}: ButtonProps) {
   const toneClass = {
     primary: "border-transparent bg-emerald-800 text-white hover:bg-emerald-900",
     secondary: "border-stone-300 bg-stone-100 text-stone-900 hover:bg-stone-200",

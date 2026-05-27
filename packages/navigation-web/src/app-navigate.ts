@@ -1,4 +1,8 @@
-import { createBridgeClient, createEnvironmentBridgeAdapter, type BridgeClient } from "@starter/bridge-web";
+import {
+  createBridgeClient,
+  createEnvironmentBridgeAdapter,
+  type BridgeClient,
+} from "@starter/bridge-web";
 import { createNavigationIntent, type NativeNavigationOptions } from "@starter/navigation-contract";
 
 export interface WebRouterLike {
@@ -23,7 +27,8 @@ export function createAppNavigator(bridge: BridgeClient = defaultNavigationBridg
     },
     async navigate(href, router, options = {}) {
       const intent = createNavigationIntent(options.native);
-      const canOpenNativeWebView = intent.mode === "native-stack" && (await bridge.can("webview.open"));
+      const canOpenNativeWebView =
+        intent.mode === "native-stack" && (await bridge.can("webview.open"));
 
       if (canOpenNativeWebView) {
         await bridge.call("webview.open", {

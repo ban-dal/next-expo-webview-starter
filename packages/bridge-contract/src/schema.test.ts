@@ -30,4 +30,3 @@ describe("bridge contract schema", () => {
     expect(output.uri).toBe("file://image.jpg");
   });
 });
-

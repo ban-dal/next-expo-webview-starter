@@ -30,4 +30,3 @@ export const bridgeResponseMessageSchema = z.discriminatedUnion("ok", [
 ]);
 
 export type BridgeResponseMessage = z.infer<typeof bridgeResponseMessageSchema>;
-

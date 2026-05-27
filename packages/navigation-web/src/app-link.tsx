@@ -7,7 +7,8 @@ import type { NativeNavigationOptions } from "@starter/navigation-contract";
 import { appNavigator, type AppNavigator } from "./app-navigate";
 
 export interface AppLinkProps
-  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps | "href" | "onClick">,
+  extends
+    Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps | "href" | "onClick">,
     Pick<LinkProps, "href" | "replace" | "prefetch" | "scroll"> {
   children: ReactNode;
   navigator?: AppNavigator;
@@ -15,13 +16,27 @@ export interface AppLinkProps
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
-export function AppLink({ children, href, native, navigator = appNavigator, onClick, replace, ...props }: AppLinkProps) {
+export function AppLink({
+  children,
+  href,
+  native,
+  navigator = appNavigator,
+  onClick,
+  replace,
+  ...props
+}: AppLinkProps) {
   const router = useRouter();
   const hrefString = typeof href === "string" ? href : href.toString();
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    if (
+      event.defaultPrevented ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
       return;
     }
 

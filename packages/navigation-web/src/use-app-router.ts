@@ -20,6 +20,7 @@ export function useAppRouter(navigator: AppNavigator = appNavigator) {
         ...options,
         replace: true,
       }),
-    push: (href: string, options: AppRouterOptions = {}) => navigator.navigate(href, router, options),
+    push: (href: string, options: AppRouterOptions = {}) =>
+      navigator.navigate(href, router, options),
   };
 }

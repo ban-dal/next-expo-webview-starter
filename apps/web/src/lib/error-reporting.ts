@@ -16,4 +16,3 @@ export function reportError(error: unknown): ReportedError {
   console.error("[starter:error]", report, error);
   return report;
 }
-

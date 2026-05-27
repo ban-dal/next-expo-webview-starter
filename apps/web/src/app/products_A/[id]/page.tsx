@@ -24,7 +24,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <NativeAwareLink
               className="inline-flex min-h-10 items-center justify-center rounded-lg border border-transparent bg-emerald-800 px-3.5 font-semibold text-white transition hover:bg-emerald-900"
               href={`/products_A/${product.id}/order`}
-              native={{ webview: "new", presentation: "push", title: "Order", webAppId: "commerce" }}
+              native={{
+                webview: "new",
+                presentation: "push",
+                title: "Order",
+                webAppId: "commerce",
+              }}
             >
               Create order
             </NativeAwareLink>

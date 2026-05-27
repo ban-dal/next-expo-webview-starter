@@ -7,7 +7,9 @@ describe("navigation intent", () => {
   });
 
   it("creates native-stack intent at the Link or router call site", () => {
-    expect(createNavigationIntent({ webview: "new", presentation: "push", title: "Product" })).toEqual({
+    expect(
+      createNavigationIntent({ webview: "new", presentation: "push", title: "Product" }),
+    ).toEqual({
       mode: "native-stack",
       webview: "new",
       presentation: "push",
@@ -17,7 +19,9 @@ describe("navigation intent", () => {
   });
 
   it("supports explicit reuse strategy without a central route registry", () => {
-    expect(createNavigationIntent({ webview: "reuse", presentation: "modal", webAppId: "commerce" })).toEqual({
+    expect(
+      createNavigationIntent({ webview: "reuse", presentation: "modal", webAppId: "commerce" }),
+    ).toEqual({
       mode: "native-stack",
       webview: "reuse",
       presentation: "modal",
@@ -27,7 +31,9 @@ describe("navigation intent", () => {
   });
 
   it("normalizes absolute and relative paths for native URL helpers", () => {
-    expect(normalizePath("https://commerce.example.com/products_A/1?tab=info")).toBe("/products_A/1");
+    expect(normalizePath("https://commerce.example.com/products_A/1?tab=info")).toBe(
+      "/products_A/1",
+    );
     expect(normalizePath("/products_A/1/")).toBe("/products_A/1");
   });
 });

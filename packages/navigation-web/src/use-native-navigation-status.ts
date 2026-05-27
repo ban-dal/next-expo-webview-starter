@@ -5,7 +5,9 @@ import { appNavigator, type AppNavigator } from "./app-navigate";
 
 export type NativeNavigationStatus = "checking" | "available" | "unavailable";
 
-export function useNativeNavigationStatus(navigator: AppNavigator = appNavigator): NativeNavigationStatus {
+export function useNativeNavigationStatus(
+  navigator: AppNavigator = appNavigator,
+): NativeNavigationStatus {
   const [status, setStatus] = useState<NativeNavigationStatus>("checking");
 
   useEffect(() => {

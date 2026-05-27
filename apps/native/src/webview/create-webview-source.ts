@@ -12,7 +12,8 @@ export function createWebViewSource(path = "/home") {
 }
 
 function getDefaultWebBaseUrl(): string {
-  const debuggerHost = Constants.expoConfig?.hostUri ?? Constants.manifest2?.extra?.expoGo?.debuggerHost;
+  const debuggerHost =
+    Constants.expoConfig?.hostUri ?? Constants.manifest2?.extra?.expoGo?.debuggerHost;
   const host = debuggerHost?.split(":")[0];
 
   if (!host) {

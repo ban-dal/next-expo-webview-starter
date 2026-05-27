@@ -28,7 +28,7 @@ Chrome and Safari use normal Next.js navigation. Inside the Expo WebView, each `
     webview: "new",
     presentation: "push",
     title: "Product",
-    webAppId: "commerce"
+    webAppId: "commerce",
   }}
 >
   Open
@@ -42,8 +42,8 @@ await router.push("/products_A/1", {
   native: {
     webview: "new",
     presentation: "push",
-    webAppId: "commerce"
-  }
+    webAppId: "commerce",
+  },
 });
 ```
 

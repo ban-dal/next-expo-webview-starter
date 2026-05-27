@@ -3,7 +3,9 @@ import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { normalizePath } from "@starter/navigation-contract";
 import type { RootStackParamList } from "../../App";
 
-export function createNativeBridgeServer(navigation: NativeStackNavigationProp<RootStackParamList>) {
+export function createNativeBridgeServer(
+  navigation: NativeStackNavigationProp<RootStackParamList>,
+) {
   return createBridgeServer({
     "system.ping": ({ sentAt }) => ({
       pong: true,

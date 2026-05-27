@@ -60,9 +60,11 @@ describe("bridge web client", () => {
     const bridge = createBridgeClient(createEnvironmentBridgeAdapter({}));
 
     await expect(bridge.can("webview.open")).resolves.toBe(true);
-    void bridge.call("webview.open", { url: "/products_A/3", webview: "new", presentation: "push" }).catch(() => {
-      // The test only needs to prove that a WebView message is sent.
-    });
+    void bridge
+      .call("webview.open", { url: "/products_A/3", webview: "new", presentation: "push" })
+      .catch(() => {
+        // The test only needs to prove that a WebView message is sent.
+      });
 
     expect(messages[0]).toContain('"key":"webview.open"');
 
@@ -91,7 +93,11 @@ describe("bridge web client", () => {
     });
 
     const bridge = createBridgeClient(createEnvironmentBridgeAdapter({}, undefined, 10));
-    const promise = bridge.call("webview.open", { url: "/products_A/3", webview: "new", presentation: "push" });
+    const promise = bridge.call("webview.open", {
+      url: "/products_A/3",
+      webview: "new",
+      presentation: "push",
+    });
     listeners[0]?.({ data: "{not-json" } as MessageEvent);
 
     await expect(promise).rejects.toMatchObject({ code: "TIMEOUT" });

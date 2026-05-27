@@ -17,7 +17,9 @@ export interface BridgeAdapter {
 }
 
 export type MockBridgeHandlers = {
-  [TKey in BridgeKey]?: (payload: BridgeInput<TKey>) => Promise<BridgeOutput<TKey>> | BridgeOutput<TKey>;
+  [TKey in BridgeKey]?: (
+    payload: BridgeInput<TKey>,
+  ) => Promise<BridgeOutput<TKey>> | BridgeOutput<TKey>;
 };
 
 export function createMockBridgeAdapter(
@@ -88,7 +90,11 @@ export function createWebViewBridgeAdapter(timeoutMs = 10000): BridgeAdapter {
           }
 
           const parsedResponse = bridgeResponseMessageSchema.safeParse(response);
-          if (!parsedResponse.success || parsedResponse.data.type !== "bridge.response" || parsedResponse.data.id !== id) {
+          if (
+            !parsedResponse.success ||
+            parsedResponse.data.type !== "bridge.response" ||
+            parsedResponse.data.id !== id
+          ) {
             return;
           }
 
@@ -137,7 +143,9 @@ export function createEnvironmentBridgeAdapter(
   const webViewAdapter = createWebViewBridgeAdapter(timeoutMs);
 
   function getAdapter() {
-    return typeof window !== "undefined" && window.ReactNativeWebView ? webViewAdapter : mockAdapter;
+    return typeof window !== "undefined" && window.ReactNativeWebView
+      ? webViewAdapter
+      : mockAdapter;
   }
 
   return {

@@ -12,7 +12,9 @@ import {
 } from "@starter/bridge-contract";
 
 export type BridgeHandlers = {
-  [TKey in BridgeKey]?: (payload: BridgeInput<TKey>) => Promise<BridgeOutput<TKey>> | BridgeOutput<TKey>;
+  [TKey in BridgeKey]?: (
+    payload: BridgeInput<TKey>,
+  ) => Promise<BridgeOutput<TKey>> | BridgeOutput<TKey>;
 };
 
 export interface BridgeServer {

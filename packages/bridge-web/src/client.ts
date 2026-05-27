@@ -16,4 +16,3 @@ export function createBridgeClient(adapter: BridgeAdapter): BridgeClient {
     },
   };
 }
-

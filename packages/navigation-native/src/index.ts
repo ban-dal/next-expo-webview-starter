@@ -12,4 +12,3 @@ export function createWebAppUrl({ baseUrl, path }: WebAppUrlOptions): string {
 export function getPathFromDeepLink(url: string): string {
   return normalizePath(url);
 }
-

@@ -11,5 +11,11 @@ export function StatusPill({ children, tone = "neutral" }: StatusPillProps) {
     bad: "bg-red-100 text-red-800",
   }[tone];
 
-  return <span className={`inline-flex min-h-6 items-center rounded-full px-2.5 text-xs font-bold ${toneClass}`}>{children}</span>;
+  return (
+    <span
+      className={`inline-flex min-h-6 items-center rounded-full px-2.5 text-xs font-bold ${toneClass}`}
+    >
+      {children}
+    </span>
+  );
 }

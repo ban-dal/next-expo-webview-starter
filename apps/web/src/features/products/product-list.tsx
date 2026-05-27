@@ -30,7 +30,9 @@ export function ProductList() {
 
       setDebugMessage(`navigation debug: requested ${href}`);
     } catch (error) {
-      setDebugMessage(`navigation debug: ${error instanceof Error ? error.message : "unknown error"}`);
+      setDebugMessage(
+        `navigation debug: ${error instanceof Error ? error.message : "unknown error"}`,
+      );
     }
   }
 
@@ -45,10 +47,14 @@ export function ProductList() {
         <article className="product-row" key={product.id}>
           <div>
             <h3>{product.name}</h3>
-            <p>{product.price.toLocaleString("ko-KR")}원 · 재고 {product.stock}</p>
+            <p>
+              {product.price.toLocaleString("ko-KR")}원 · 재고 {product.stock}
+            </p>
           </div>
           <div className="actions">
-            <StatusPill tone={product.stock > 10 ? "good" : "warning"}>{product.stock > 10 ? "Ready" : "Low"}</StatusPill>
+            <StatusPill tone={product.stock > 10 ? "good" : "warning"}>
+              {product.stock > 10 ? "Ready" : "Low"}
+            </StatusPill>
             <Button onClick={() => void openProduct(product)} tone="secondary">
               Open
             </Button>
