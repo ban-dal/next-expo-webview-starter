@@ -1,0 +1,11 @@
+.expo/
+.next/
+.turbo/
+dist/
+node_modules/
+coverage/
+*.log
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
