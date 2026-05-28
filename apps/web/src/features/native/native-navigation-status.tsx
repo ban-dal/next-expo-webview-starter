@@ -1,7 +1,7 @@
 "use client";
 
 import { StatusPill } from "@starter/ui";
-import { useNativeNavigationStatus } from "@starter/navigation-web";
+import { useNativeNavigationStatus } from "@starter/webview-bridge/navigation/web";
 
 export function NativeNavigationStatus() {
   const status = useNativeNavigationStatus();

@@ -1,5 +1,5 @@
 import Constants from "expo-constants";
-import { createWebAppUrl } from "@starter/navigation-native";
+import { createWebAppUrl } from "@starter/webview-bridge/navigation/native";
 
 const DEFAULT_WEB_BASE_URL = "http://localhost:3000";
 const WEB_PORT = "3000";

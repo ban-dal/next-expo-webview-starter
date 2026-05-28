@@ -16,7 +16,7 @@ export default async function ProductOrderPage({ params }: { params: Promise<{ i
       <Card eyebrow="Order flow" title={`${product.name} 주문`}>
         <StatusPill tone="warning">payment placeholder</StatusPill>
         <p className="metric-copy" style={{ marginTop: 12 }}>
-          결제는 웹 flow로 구현하고 앱에서 필요한 경우 `payment.start` bridge contract로 native 결제
+          결제는 웹 flow로 구현하고 앱에서 필요한 경우 `payment.start` bridge schema로 native 결제
           SDK를 연결합니다.
         </p>
       </Card>

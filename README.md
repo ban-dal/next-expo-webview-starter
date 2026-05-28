@@ -9,20 +9,51 @@ This starter is a Turborepo monorepo for building a Next.js web app that also ru
 
 ## Packages
 
-- `@starter/bridge-contract`: zod source of truth for bridge keys, payloads, responses, capabilities, and errors.
-- `@starter/bridge-web`: typed `bridge.call(key, payload)` client for browser, mock, and WebView environments.
-- `@starter/bridge-native`: validated bridge server for Expo WebView messages.
-- `@starter/navigation-contract`: navigation intent types for `webview`, `presentation`, and multi-web app ids.
-- `@starter/navigation-web`: `AppLink`, `useAppRouter`, and `appNavigate` helpers for WebView-aware navigation.
-- `@starter/navigation-native`: URL helpers for the native shell.
+- `@starter/webview-bridge`: capability-first bridge package for schemas, web clients, native handlers, browser mocks, and WebView-aware navigation.
 - `@starter/ui`: shared React UI components.
 
-## Navigation Model
+## Bridge Capability Model
 
-Chrome and Safari use normal Next.js navigation. Inside the Expo WebView, each `AppLink` or router call can declare a native intent.
+Every feature that crosses the WebView boundary is a bridge capability. Navigation is one of those capabilities: it uses the `webview.open` bridge key and lives next to its schema, web helpers, native helpers, and browser fallback in `packages/webview-bridge/src/capabilities/navigation`.
+
+Use low-level bridge calls when you want direct access to a key:
+
+```ts
+await bridge.call("camera.open", { quality: 0.8 });
+```
+
+Use capability helpers when you want the feature API:
+
+```ts
+import { camera } from "@starter/webview-bridge/camera/web";
+import { navigation } from "@starter/webview-bridge/navigation/web";
+
+await camera.open({ quality: 0.8 });
+await navigation.push("/products_A/1", {
+  title: "Product",
+  webAppId: "commerce",
+});
+```
+
+The schema registry is explicitly composed in `packages/webview-bridge/src/schema.ts` from capability schemas. A new feature should mostly fit inside:
+
+```txt
+packages/webview-bridge/src/capabilities/{feature}/
+  schema.ts
+  web.ts
+  native.ts
+  mock.ts
+  index.ts
+```
+
+## Navigation Capability
+
+Chrome and Safari use normal Next.js navigation. Inside the Expo WebView, each `AppLink` or router call can declare a native intent that becomes a `webview.open` bridge call.
 
 ```tsx
-<NativeAwareLink
+import { AppLink } from "@starter/webview-bridge/navigation/web";
+
+<AppLink
   href="/products_A/1"
   native={{
     webview: "new",
@@ -32,7 +63,7 @@ Chrome and Safari use normal Next.js navigation. Inside the Expo WebView, each `
   }}
 >
   Open
-</NativeAwareLink>
+</AppLink>
 ```
 
 Programmatic navigation uses the same model:
@@ -49,15 +80,7 @@ await router.push("/products_A/1", {
 
 This avoids a central route registry that grows with every web page. Multiple web apps can share one native shell by passing `webAppId` through the bridge.
 
-## Bridge Model
-
-Use one public API:
-
-```ts
-await bridge.call("camera.open", { quality: 0.8 });
-```
-
-The key narrows the payload and return type. zod validates messages at runtime on both sides of the WebView boundary.
+The bridge key narrows the payload and return type. zod validates messages at runtime on both sides of the WebView boundary.
 
 ## Scripts
 

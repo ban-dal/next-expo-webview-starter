@@ -5,7 +5,7 @@ import { Button, StatusPill } from "@starter/ui";
 import { useRouter } from "next/navigation";
 import { products } from "./data";
 import { navigate } from "@/lib/navigation";
-import { appNavigator } from "@starter/navigation-web";
+import { appNavigator } from "@starter/webview-bridge/navigation/web";
 
 const showNavigationDebug = process.env.NODE_ENV !== "production";
 

@@ -1,6 +1,6 @@
-import { createBridgeServer } from "@starter/bridge-native";
+import { createBridgeServer } from "@starter/webview-bridge/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { normalizePath } from "@starter/navigation-contract";
+import { normalizePath } from "@starter/webview-bridge/navigation/native";
 import type { RootStackParamList } from "../../App";
 
 export function createNativeBridgeServer(

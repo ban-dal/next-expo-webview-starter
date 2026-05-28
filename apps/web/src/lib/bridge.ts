@@ -1,4 +1,4 @@
-import { createBridgeClient, createEnvironmentBridgeAdapter } from "@starter/bridge-web";
+import { createBridgeClient, createEnvironmentBridgeAdapter } from "@starter/webview-bridge/web";
 
 export const bridge = createBridgeClient(
   createEnvironmentBridgeAdapter({

@@ -1,13 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins: ["localhost", "127.0.0.1", "192.168.*.*"],
-  transpilePackages: [
-    "@starter/bridge-contract",
-    "@starter/bridge-web",
-    "@starter/navigation-contract",
-    "@starter/navigation-web",
-    "@starter/ui",
-  ],
+  transpilePackages: ["@starter/webview-bridge", "@starter/ui"],
 };
 
 export default nextConfig;
